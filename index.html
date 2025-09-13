@@ -1,0 +1,1225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GreenMitra - Waste Management Solution</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        :root {
+            --primary: #2e7d32;
+            --secondary: #43a047;
+            --accent: #ffa000;
+            --light: #e8f5e9;
+            --dark: #1b5e20;
+            --danger: #d32f2f;
+            --gray: #f5f5f5;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: var(--gray);
+            color: #333;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        /* Header Styles */
+        header {
+            background-color: var(--primary);
+            color: white;
+            padding: 1rem 0;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logo h1 {
+            font-size: 1.5rem;
+        }
+        
+        .logo i {
+            font-size: 1.8rem;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 1.5rem;
+        }
+        
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: opacity 0.3s;
+            padding: 0.5rem;
+            border-radius: 4px;
+        }
+        
+        nav a:hover, nav a.active {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+        
+        .auth-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+        
+        .btn {
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            border: none;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .btn-primary {
+            background-color: var(--accent);
+            color: white;
+        }
+        
+        .btn-outline {
+            background-color: transparent;
+            border: 1px solid white;
+            color: white;
+        }
+        
+        .btn-success {
+            background-color: var(--secondary);
+            color: white;
+        }
+        
+        .btn-danger {
+            background-color: var(--danger);
+            color: white;
+        }
+        
+        .btn:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1532996122724-e3c354a0b15b?ixlib=rb-4.0.3') center/cover no-repeat;
+            color: white;
+            padding: 4rem 0;
+            text-align: center;
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .hero h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+        }
+        
+        /* Features Section */
+        .features {
+            padding: 4rem 0;
+            background-color: white;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+            color: var(--dark);
+            font-size: 2rem;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .feature-card {
+            background-color: var(--light);
+            border-radius: 8px;
+            padding: 1.5rem;
+            text-align: center;
+            transition: transform 0.3s;
+            box-shadow: var(--shadow);
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .feature-icon {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+        
+        .feature-card h3 {
+            margin-bottom: 1rem;
+            color: var(--dark);
+        }
+        
+        /* Waste Types Section */
+        .waste-types {
+            padding: 4rem 0;
+            background-color: var(--gray);
+        }
+        
+        .waste-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .waste-card {
+            background-color: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s;
+        }
+        
+        .waste-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .waste-header {
+            padding: 1rem;
+            color: white;
+            text-align: center;
+        }
+        
+        .dry { background-color: #bb86fc; }
+        .wet { background-color: #03dac6; }
+        .hazardous { background-color: #cf6679; }
+        
+        .waste-body {
+            padding: 1.5rem;
+        }
+        
+        .waste-body ul {
+            list-style-position: inside;
+            margin-top: 1rem;
+        }
+        
+        /* Flowchart Section */
+        .flowchart-section {
+            padding: 4rem 0;
+            background-color: white;
+        }
+        
+        .flowchart-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2rem;
+        }
+        
+        .flowchart {
+            width: 100%;
+            max-width: 800px;
+            background: var(--light);
+            border-radius: 8px;
+            padding: 2rem;
+            box-shadow: var(--shadow);
+        }
+        
+        .flow-step {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding: 1rem;
+            background: white;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+        }
+        
+        .step-number {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-right: 1rem;
+            flex-shrink: 0;
+        }
+        
+        .step-content {
+            flex-grow: 1;
+        }
+        
+        .step-arrow {
+            font-size: 1.5rem;
+            color: var(--primary);
+            text-align: center;
+            margin: 0.5rem 0;
+        }
+        
+        .feedback-form {
+            width: 100%;
+            max-width: 600px;
+            background: var(--light);
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+        
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+        
+        .form-group textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+        
+        /* Statistics Section */
+        .statistics {
+            padding: 4rem 0;
+            background-color: var(--gray);
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        
+        .stat-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: var(--shadow);
+        }
+        
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+        
+        .chart-container {
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            margin-top: 2rem;
+        }
+        
+        /* App Preview */
+        .app-preview {
+            padding: 4rem 0;
+            background-color: white;
+        }
+        
+        .preview-content {
+            display: flex;
+            align-items: center;
+            gap: 3rem;
+        }
+        
+        .preview-image {
+            flex: 1;
+            text-align: center;
+        }
+        
+        .preview-image img {
+            max-width: 100%;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+        }
+        
+        .preview-text {
+            flex: 1;
+        }
+        
+        .preview-text h3 {
+            margin-bottom: 1.5rem;
+            color: var(--dark);
+        }
+        
+        /* Login Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .modal-content {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 8px;
+            width: 90%;
+            max-width: 400px;
+            box-shadow: var(--shadow);
+        }
+        
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+        
+        .close {
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 3rem 0 1rem;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .footer-section h3 {
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+        
+        .footer-section ul {
+            list-style: none;
+            margin-left: 0;
+            padding-left: 0;
+        }
+        
+        .footer-section li {
+            margin-bottom: 0.5rem;
+        }
+        
+        .footer-section a {
+            color: #ddd;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-section a:hover {
+            color: white;
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .social-icons a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            transition: background-color 0.3s;
+        }
+        
+        .social-icons a:hover {
+            background-color: rgba(255,255,255,0.2);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            nav ul {
+                gap: 1rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .preview-content {
+                flex-direction: column;
+            }
+            
+            .hero h2 {
+                font-size: 2rem;
+            }
+            
+            .auth-buttons {
+                margin-top: 1rem;
+            }
+            
+            .step-arrow {
+                transform: rotate(90deg);
+                margin: 0.5rem 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <i class="fas fa-leaf"></i>
+                <h1>GreenMitra</h1>
+            </div>
+            
+            <nav>
+                <ul>
+                    <li><a href="#features" class="active">Features</a></li>
+                    <li><a href="#waste-types">Waste Types</a></li>
+                    <li><a href="#flowchart">Process Flow</a></li>
+                    <li><a href="#statistics">Statistics</a></li>
+                    <li><a href="#app-preview">App Preview</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+            
+            <div class="auth-buttons">
+                <button class="btn btn-outline" id="loginBtn">Login</button>
+                <button class="btn btn-primary" id="registerBtn">Register</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container hero-content">
+            <h2>Revolutionizing Waste Management in India</h2>
+            <p>Join the movement towards cleaner cities and sustainable waste management practices with our comprehensive digital solution</p>
+            <button class="btn btn-primary">Download the App</button>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+        <div class="container">
+            <h2 class="section-title">Key Features</h2>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <h3>Mandatory Training</h3>
+                    <p>Interactive training modules for citizens on waste segregation, composting, and recycling practices</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-trash-alt"></i>
+                    </div>
+                    <h3>Waste Segregation</h3>
+                    <p>Learn proper waste segregation techniques with our detailed guides and visual aids</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <h3>Facility Locator</h3>
+                    <p>Find nearby waste management facilities, recycling centers, and compost plants</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-camera"></i>
+                    </div>
+                    <h3>Photo Reporting</h3>
+                    <p>Report illegal dumping or full bins with geo-tagged photos for quick resolution</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3>Green Champions</h3>
+                    <p>Join the community of Green Champions who monitor and promote proper waste management</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-award"></i>
+                    </div>
+                    <h3>Incentive System</h3>
+                    <p>Earn rewards and recognition for proper waste management practices</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Waste Types Section -->
+    <section class="waste-types" id="waste-types">
+        <div class="container">
+            <h2 class="section-title">Proper Waste Segregation</h2>
+            
+            <div class="waste-grid">
+                <div class="waste-card">
+                    <div class="waste-header dry">
+                        <h3>Dry Waste</h3>
+                    </div>
+                    <div class="waste-body">
+                        <p>Recyclable materials that should be kept clean and dry</p>
+                        <ul>
+                            <li>Paper and cardboard</li>
+                            <li>Plastic containers</li>
+                            <li>Glass bottles</li>
+                            <li>Metal cans</li>
+                            <li>Textiles</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="waste-card">
+                    <div class="waste-header wet">
+                        <h3>Wet Waste</h3>
+                    </div>
+                    <div class="waste-body">
+                        <p>Biodegradable waste that can be composted</p>
+                        <ul>
+                            <li>Food scraps</li>
+                            <li>Vegetable peels</li>
+                            <li>Garden waste</li>
+                            <li>Tea leaves</li>
+                            <li>Eggshells</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="waste-card">
+                    <div class="waste-header hazardous">
+                        <h3>Hazardous Waste</h3>
+                    </div>
+                    <div class="waste-body">
+                        <p>Potentially dangerous materials requiring special handling</p>
+                        <ul>
+                            <li>Batteries</li>
+                            <li>Medicines</li>
+                            <li>Electronic waste</li>
+                            <li>Chemicals</li>
+                            <li>Fluorescent bulbs</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Flowchart Section -->
+    <section class="flowchart-section" id="flowchart">
+        <div class="container">
+            <h2 class="section-title">Waste Management Process Flow</h2>
+            
+            <div class="flowchart-container">
+                <div class="flowchart">
+                    <div class="flow-step">
+                        <div class="step-number">1</div>
+                        <div class="step-content">
+                            <h3>Waste Generation</h3>
+                            <p>Citizens generate waste at home, workplaces, and public spaces</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step-arrow">
+                        <i class="fas fa-arrow-down"></i>
+                    </div>
+                    
+                    <div class="flow-step">
+                        <div class="step-number">2</div>
+                        <div class="step-content">
+                            <h3>Source Segregation</h3>
+                            <p>Waste is segregated into dry, wet, and hazardous categories at the source</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step-arrow">
+                        <i class="fas fa-arrow-down"></i>
+                    </div>
+                    
+                    <div class="flow-step">
+                        <div class="step-number">3</div>
+                        <div class="step-content">
+                            <h3>Collection</h3>
+                            <p>Waste workers collect segregated waste using separate containers</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step-arrow">
+                        <i class="fas fa-arrow-down"></i>
+                    </div>
+                    
+                    <div class="flow-step">
+                        <div class="step-number">4</div>
+                        <div class="step-content">
+                            <h3>Transportation</h3>
+                            <p>Waste is transported to processing facilities in specialized vehicles</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step-arrow">
+                        <i class="fas fa-arrow-down"></i>
+                    </div>
+                    
+                    <div class="flow-step">
+                        <div class="step-number">5</div>
+                        <div class="step-content">
+                            <h3>Processing</h3>
+                            <p>Waste is processed through recycling, composting, or treatment facilities</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step-arrow">
+                        <i class="fas fa-arrow-down"></i>
+                    </div>
+                    
+                    <div class="flow-step">
+                        <div class="step-number">6</div>
+                        <div class="step-content">
+                            <h3>Disposal</h3>
+                            <p>Residual waste is safely disposed of in engineered landfills</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="feedback-form">
+                    <h3>Share Your Opinion on Waste Management</h3>
+                    <p>We value your feedback to improve our waste management processes</p>
+                    
+                    <form id="feedbackForm">
+                        <div class="form-group">
+                            <label for="userName">Name</label>
+                            <input type="text" id="userName" placeholder="Enter your name">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="userEmail">Email</label>
+                            <input type="email" id="userEmail" placeholder="Enter your email">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="userRole">You are a:</label>
+                            <select id="userRole">
+                                <option value="citizen">Citizen</option>
+                                <option value="worker">Waste Worker</option>
+                                <option value="official">ULB Official</option>
+                                <option value="business">Business Owner</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="feedbackCategory">Feedback Category</label>
+                            <select id="feedbackCategory">
+                                <option value="segregation">Waste Segregation</option>
+                                <option value="collection">Waste Collection</option>
+                                <option value="processing">Waste Processing</option>
+                                <option value="disposal">Waste Disposal</option>
+                                <option value="education">Education & Training</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="feedbackText">Your Feedback</label>
+                            <textarea id="feedbackText" placeholder="Please share your suggestions or concerns about waste management in your area"></textarea>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="feedbackRating">Rate our current waste management system (1-5)</label>
+                            <select id="feedbackRating">
+                                <option value="1">1 - Very Poor</option>
+                                <option value="2">2 - Poor</option>
+                                <option value="3">3 - Average</option>
+                                <option value="4">4 - Good</option>
+                                <option value="5">5 - Excellent</option>
+                            </select>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary">Submit Feedback</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Statistics Section -->
+    <section class="statistics" id="statistics">
+        <div class="container">
+            <h2 class="section-title">Waste Management Statistics</h2>
+            
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number">72%</div>
+                    <p>Of urban households practice waste segregation</p>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-number">58%</div>
+                    <p>Of wet waste is processed into compost</p>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-number">64%</div>
+                    <p>Of dry waste is recycled properly</p>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-number">83%</div>
+                    <p>Of citizens feel the system has improved</p>
+                </div>
+            </div>
+            
+            <div class="chart-container">
+                <h3>Waste Composition Analysis</h3>
+                <canvas id="wasteChart"></canvas>
+            </div>
+        </div>
+    </section>
+
+    <!-- App Preview Section -->
+    <section class="app-preview" id="app-preview">
+        <div class="container">
+            <h2 class="section-title">App Experience</h2>
+            
+            <div class="preview-content">
+                <div class="preview-text">
+                    <h3>Comprehensive Waste Management Solution</h3>
+                    <p>Our mobile application provides everything you need to participate in India's waste management revolution:</p>
+                    <ul>
+                        <li>Interactive training modules with quizzes and certifications</li>
+                        <li>Waste segregation guides with visual examples</li>
+                        <li>Geo-tagged reporting of waste management issues</li>
+                        <li>Real-time tracking of waste collection vehicles</li>
+                        <li>Directory of local waste management facilities</li>
+                        <li>Green Champion community platform</li>
+                        <li>Incentive and reward system for participation</li>
+                    </ul>
+                    <p>The app is available in multiple regional languages and designed to be accessible to all citizens.</p>
+                    <button class="btn btn-success" style="margin-top: 1rem;">
+                        <i class="fas fa-download"></i> Download Now
+                    </button>
+                </div>
+                
+                <div class="preview-image">
+                    <img src="https://images.unsplash.com/photo-1551650975-87deedd944c3?ixlib=rb-4.0.3" alt="App Preview">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>GreenMitra</h3>
+                    <p>Comprehensive waste management solution for ULBs and citizens across India</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#features">Features</a></li>
+                        <li><a href="#waste-types">Waste Segregation</a></li>
+                        <li><a href="#flowchart">Process Flow</a></li>
+                        <li><a href="#statistics">Statistics</a></li>
+                        <li><a href="#app-preview">App Preview</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Contact Us</h3>
+                    <p><i class="fas fa-envelope"></i> info@greenmitra.gov.in</p>
+                    <p><i class="fas fa-phone"></i> 1800-123-4567</p>
+                    <p><i class="fas fa-map-marker-alt"></i> Ministry of Housing and Urban Affairs, New Delhi</p>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 GreenMitra - Waste Management Initiative. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Login to GreenMitra</h2>
+                <span class="close">&times;</span>
+            </div>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" placeholder="Enter your email" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" placeholder="Enter your password" required>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Login</button>
+            </form>
+            <p style="text-align: center; margin-top: 1rem;">
+                Don't have an account? <a href="#" id="switchToRegister">Register now</a>
+            </p>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div id="registerModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Create an Account</h2>
+                <span class="close">&times;</span>
+            </div>
+            <form id="registerForm">
+                <div class="form-group">
+                    <label for="fullName">Full Name</label>
+                    <input type="text" id="fullName" placeholder="Enter your full name" required>
+                </div>
+                <div class="form-group">
+                    <label for="registerEmail">Email</label>
+                    <input type="email" id="registerEmail" placeholder="Enter your email" required>
+                </div>
+                <div class="form-group">
+                    <label for="registerPassword">Password</label>
+                    <input type="password" id="registerPassword" placeholder="Create a password" required>
+                </div>
+                <div class="form-group">
+                    <label for="confirmPassword">Confirm Password</label>
+                    <input type="password" id="confirmPassword" placeholder="Confirm your password" required>
+                </div>
+                <button type="submit" class="btn btn-success" style="width: 100%;">Register</button>
+            </form>
+            <p style="text-align: center; margin-top: 1rem;">
+                Already have an account? <a href="#" id="switchToLogin">Login now</a>
+            </p>
+        </div>
+    </div>
+
+    <script>
+        // DOM Elements
+        const loginBtn = document.getElementById('loginBtn');
+        const registerBtn = document.getElementById('registerBtn');
+        const loginModal = document.getElementById('loginModal');
+        const registerModal = document.getElementById('registerModal');
+        const closeButtons = document.querySelectorAll('.close');
+        const switchToRegister = document.getElementById('switchToRegister');
+        const switchToLogin = document.getElementById('switchToLogin');
+        const loginForm = document.getElementById('loginForm');
+        const registerForm = document.getElementById('registerForm');
+        const feedbackForm = document.getElementById('feedbackForm');
+        const navLinks = document.querySelectorAll('nav a');
+
+        // Show Login Modal
+        loginBtn.addEventListener('click', () => {
+            loginModal.style.display = 'flex';
+        });
+
+        // Show Register Modal
+        registerBtn.addEventListener('click', () => {
+            registerModal.style.display = 'flex';
+        });
+
+        // Close Modals
+        closeButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                loginModal.style.display = 'none';
+                registerModal.style.display = 'none';
+            });
+        });
+
+        // Switch to Register Modal
+        switchToRegister.addEventListener('click', (e) => {
+            e.preventDefault();
+            loginModal.style.display = 'none';
+            registerModal.style.display = 'flex';
+        });
+
+        // Switch to Login Modal
+        switchToLogin.addEventListener('click', (e) => {
+            e.preventDefault();
+            registerModal.style.display = 'none';
+            loginModal.style.display = 'flex';
+        });
+
+        // Close modal when clicking outside
+        window.addEventListener('click', (e) => {
+            if (e.target === loginModal) {
+                loginModal.style.display = 'none';
+            }
+            if (e.target === registerModal) {
+                registerModal.style.display = 'none';
+            }
+        });
+
+        // Form Submissions
+        loginForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            
+            // Simple validation
+            if (email && password) {
+                alert('Login successful! Welcome to GreenMitra.');
+                loginModal.style.display = 'none';
+                
+                // Update UI for logged in user
+                loginBtn.textContent = 'My Account';
+                registerBtn.style.display = 'none';
+            } else {
+                alert('Please fill in all fields.');
+            }
+        });
+
+        registerForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const fullName = document.getElementById('fullName').value;
+            const email = document.getElementById('registerEmail').value;
+            const password = document.getElementById('registerPassword').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            
+            // Simple validation
+            if (!fullName || !email || !password || !confirmPassword) {
+                alert('Please fill in all fields.');
+                return;
+            }
+            
+            if (password !== confirmPassword) {
+                alert('Passwords do not match.');
+                return;
+            }
+            
+            alert('Registration successful! Welcome to GreenMitra.');
+            registerModal.style.display = 'none';
+            
+            // Update UI for logged in user
+            loginBtn.textContent = 'My Account';
+            registerBtn.style.display = 'none';
+        });
+
+        // Feedback Form Submission
+        feedbackForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const userName = document.getElementById('userName').value;
+            const userEmail = document.getElementById('userEmail').value;
+            const userRole = document.getElementById('userRole').value;
+            const feedbackCategory = document.getElementById('feedbackCategory').value;
+            const feedbackText = document.getElementById('feedbackText').value;
+            const feedbackRating = document.getElementById('feedbackRating').value;
+            
+            if (!userName || !userEmail || !feedbackText) {
+                alert('Please fill in all required fields.');
+                return;
+            }
+            
+            // In a real app, this would be sent to a backend
+            // For now, we'll store in local storage
+            const feedback = {
+                userName,
+                userEmail,
+                userRole,
+                feedbackCategory,
+                feedbackText,
+                feedbackRating,
+                timestamp: new Date().toISOString()
+            };
+            
+            // Get existing feedback or initialize empty array
+            const existingFeedback = JSON.parse(localStorage.getItem('wasteFeedback')) || [];
+            existingFeedback.push(feedback);
+            
+            // Save back to local storage
+            localStorage.setItem('wasteFeedback', JSON.stringify(existingFeedback));
+            
+            alert('Thank you for your feedback! Your opinion helps us improve waste management services.');
+            feedbackForm.reset();
+        });
+
+        // Smooth scrolling for navigation links
+        navLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                
+                // Remove active class from all links
+                navLinks.forEach(l => l.classList.remove('active'));
+                
+                // Add active class to clicked link
+                link.classList.add('active');
+                
+                const targetId = link.getAttribute('href');
+                if (targetId !== '#') {
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 70,
+                            behavior: 'smooth'
+                        });
+                    }
+                }
+            });
+        });
+
+        // Animation for feature cards
+        const featureCards = document.querySelectorAll('.feature-card');
+        
+        featureCards.forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.boxShadow = '0 10px 20px rgba(0,0,0,0.1)';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.boxShadow = '0 4px 8px rgba(0,0,0,0.1)';
+            });
+        });
+
+        // Simple animation on scroll
+        const animateOnScroll = () => {
+            const elements = document.querySelectorAll('.feature-card, .waste-card, .flow-step, .stat-card');
+            
+            elements.forEach(element => {
+                const elementPosition = element.getBoundingClientRect().top;
+                const screenPosition = window.innerHeight / 1.3;
+                
+                if (elementPosition < screenPosition) {
+                    element.style.opacity = 1;
+                    element.style.transform = 'translateY(0)';
+                }
+            });
+        };
+
+        // Set initial state for animation
+        document.querySelectorAll('.feature-card, .waste-card, .flow-step, .stat-card').forEach(element => {
+            element.style.opacity = 0;
+            element.style.transform = 'translateY(20px)';
+            element.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+        });
+
+        // Listen for scroll events
+        window.addEventListener('scroll', animateOnScroll);
+        // Trigger once on load
+        window.addEventListener('load', animateOnScroll);
+
+        // Initialize waste composition chart
+        const initChart = () => {
+            const ctx = document.getElementById('wasteChart').getContext('2d');
+            const wasteChart = new Chart(ctx, {
+                type: 'pie',
+                data: {
+                    labels: ['Wet Waste', 'Dry Recyclables', 'Hazardous Waste', 'Residual Waste'],
+                    datasets: [{
+                        data: [55, 25, 5, 15],
+                        backgroundColor: [
+                            '#03dac6',
+                            '#bb86fc',
+                            '#cf6679',
+                            '#888888'
+                        ],
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: {
+                            position: 'bottom'
+                        },
+                        title: {
+                            display: true,
+                            text: 'Typical Urban Waste Composition'
+                        }
+                    }
+                }
+            });
+        };
+
+        // Initialize the chart when the page loads
+        window.addEventListener('load', initChart);
+    </script>
+</body>
+</html>
